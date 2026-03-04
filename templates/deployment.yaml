@@ -3,17 +3,17 @@ kind: Deployment
 metadata:
   labels:
     app: my-deployment
-  name: my-deployment
+  name: {{ .Values.deployment.name}}
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: my-deployment
+      app: {{ .Values.deployment.name}}
   strategy: {}
   template:
     metadata:
       labels:
-        app: my-deployment
+        app: {{ .Values.deployment.name}}
     spec:
       containers:
       - image: nginx

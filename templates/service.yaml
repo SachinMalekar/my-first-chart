@@ -3,7 +3,7 @@ kind: Service
 metadata:
   labels:
     app: my-service
-  name: my-service
+  name: {{ .Values.service.name}}
 spec:
   ports:
   - name: 80-80
@@ -11,7 +11,7 @@ spec:
     protocol: TCP
     targetPort: 80
   selector:
-    app: my-deployment
+    app: {{ .Values.deployment.name}}
   type: NodePort
 status:
   loadBalancer: {}
